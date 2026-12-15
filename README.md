@@ -38,3 +38,12 @@ Use `npm run build:cloudflare`, `npm run preview:cloudflare`, and
 
 See [the migration guide](docs/cloudflare-migration.md) for account setup, Neon
 data transfer, secrets, verification, free-plan limits, and rollback details.
+
+For account lockouts, Cloudflare-compatible password hashing, and the current
+password-reset email limitations, see
+[portal recovery](docs/portal-recovery.md).
+
+## Which command should I use?
+
+See [the script guide](docs/scripts.md) for everyday commands, password recovery,
+Cloudflare deployment, database maintenance, and what every retained script does.

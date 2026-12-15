@@ -1,5 +1,13 @@
 # Cloudflare D1 migration
 
+## Hosting verified October 29, 2026
+
+Both `motionworks.in` and `www.motionworks.in` now use the `motion-studio` Worker
+and its D1 binding. The initial deployment notes below describe the earlier
+review period before this domain cutover. Do not use the old Neon database to
+recover current portal accounts. See [portal recovery](portal-recovery.md) for
+the Payload password hashing compatibility issue found on Cloudflare.
+
 ## Live deployment — October 26, 2026
 
 - Site: https://motion-studio.motionworks-studio.workers.dev
@@ -23,7 +31,8 @@
 
 Use `node --env-file=.env.local scripts/sync-cloudflare-secrets.mjs` to update the
 Worker's secrets via stdin without writing them to a temporary file. Account
-setup helpers use Wrangler's existing OAuth session only on the local machine.
+operations use Wrangler's existing OAuth session only on the local machine.
+See [the script guide](scripts.md) for the supported commands.
 
 ## Architecture
 
@@ -57,30 +66,30 @@ bucket even in local development.
    .\node_modules\.bin\wrangler.cmd whoami
    ```
 
-2. Create D1 on that account, then configure the returned database UUID:
+2. The existing D1 database is already configured in wrangler.jsonc. For a
+   separate new deployment, create its database with Wrangler, then edit both
+   d1_databases[0].database_id and env.remote.d1_databases[0].database_id in that
+   config. The one-time database setup helper has been removed.
 
-   ```powershell
-   .\node_modules\.bin\wrangler.cmd d1 create motion-studio
-   node scripts/configure-d1.mjs <database_id>
-   ```
+3. The initial Neon-to-D1 transfer is complete. The old Neon exporter was removed
+   because PostgreSQL is no longer an application dependency. Do not repeat the
+   migration for normal development or deployment.
 
-3. Apply the schema to local D1 and create a read-only Neon snapshot:
+   If you are intentionally restoring the existing historical snapshot to an
+   empty local database, use:
 
    ```powershell
    npm run db:migrate:local
-   npm run db:export:neon
-   node scripts/verify-d1-import.mjs --import
+   npm run db:import:local
    npm run db:verify:local
    ```
 
-   These local steps have already succeeded for the initial 113-row snapshot.
-   `.data/neon-d1-snapshot.json` contains private data, including password hashes.
-   It is ignored by Git. Export refuses to overwrite it. Before a final cutover,
-   stop CMS edits, archive this snapshot outside the checkout, and export again
-   if Neon has changed. The import requires empty destination tables. Sessions,
-   edit locks, and PostgreSQL migration history are excluded; sign in again after
-   the move. IDs, password hashes, preferences, content, relationships, dates,
-   JSON fields, and media paths are preserved.
+   .data/neon-d1-snapshot.json contains private data, including password hashes,
+   and remains ignored by Git. Keep a separate backup. The import refuses
+   nonempty destination tables. Snapshot verification compares against the old
+   export, so it will report differences after legitimate CMS edits; it is not
+   a general database health check. Use npm run db:check:local for a current
+   read-only Payload check. New Neon exports require a separately reviewed tool.
 
 4. Apply the schema and import into Cloudflare D1:
 
@@ -106,8 +115,8 @@ bucket even in local development.
    ```
 
    `NEXT_PUBLIC_MEDIA_URL` must be present at build time in `.env.local` or the
-   build environment. `DATABASE_URL` is used only for export and is not a Worker
-   secret. For local Worker preview, copy `.dev.vars.example` to `.dev.vars` and
+   build environment. The D1 application no longer needs DATABASE_URL; the old
+   Neon exporter has been retired. For local Worker preview, copy `.dev.vars.example` to `.dev.vars` and
    populate its variables. The development server already reads `.env.local`.
 
 6. Build and inspect the actual Worker bundle before deployment:
@@ -163,8 +172,8 @@ node scripts/test-d1-transfer.mjs
 .\node_modules\.bin\tsc.cmd --noEmit
 npm run test:media-folders
 npm run test:media-move
-node scripts/test-content-revalidation.mjs
-.\node_modules\.bin\payload.cmd run scripts/smoke-d1.ts
+npm run test:content
+npm run db:check:local
 ```
 
 Local validation completed: 113 rows across 21 tables matched the Neon snapshot;

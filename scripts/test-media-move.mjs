@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 const require = createRequire(import.meta.url);
 const payloadRequire = createRequire(require.resolve('payload'));
 nodeModule.registerHooks = undefined;
-const { tsImport } = await import(pathToFileURL(payloadRequire.resolve('tsx/esm/api')));
+const { tsImport } = await import(pathToFileURL(payloadRequire.resolve('tsx/esm/api').replace(/\.cjs$/, '.mjs')));
 const { createMediaFolderMover } = await tsImport('../lib/move-media-folder.ts', import.meta.url);
 
 function setup({ deny = false, databaseFailure = false, occupied = false, legacy = false } = {}) {

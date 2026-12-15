@@ -1,6 +1,11 @@
 # Unused script and source file report
 
-Reviewed: 26 October 2026.
+Historical review: 26 October 2026.
+
+This report is an old source-usage snapshot, not the current script inventory.
+The script inventory was reviewed and cleaned on 4 December 2026. Use
+[the current script guide](scripts.md) for what to run and what each file does.
+The component candidates below were not deleted as part of the script cleanup.
 
 ## Findings
 

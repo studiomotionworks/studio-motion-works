@@ -9,7 +9,7 @@ import { mediaFolderForRecord, normalizeMediaUploadFolder } from '../lib/media-f
 const require = createRequire(import.meta.url);
 const payloadRequire = createRequire(require.resolve('payload'));
 nodeModule.registerHooks = undefined;
-const { tsImport } = await import(pathToFileURL(payloadRequire.resolve('tsx/esm/api')));
+const { tsImport } = await import(pathToFileURL(payloadRequire.resolve('tsx/esm/api').replace(/\.cjs$/, '.mjs')));
 const { createMediaUploadSigner, signGroupedMediaUpload, groupedMediaStorage } = await tsImport('../lib/grouped-media-storage.ts', import.meta.url);
 const { Media } = await tsImport('../collections/Media.ts', import.meta.url);
 assert.equal(Media.upload.imageSizes, undefined);

@@ -133,11 +133,14 @@ function TiltCard({ work }: { work: (typeof works)[0] }) {
         style={{ boxShadow: `0 0 60px ${work.color}30` }}
       />
 
-      <div className="absolute inset-0 flex flex-col justify-end p-6 z-10 bg-gradient-to-t from-void/90 via-void/30 to-transparent">
+      <div className="absolute inset-0 flex flex-col justify-end p-6 z-10 ">
         <span className="font-body text-[9px] tracking-[0.3em] uppercase text-bronze/70">
           {work.category}
         </span>
-        <h3 className="mt-2 font-display text-xl font-bold text-offwhite md:text-2xl">
+        <h3
+          className="mt-2 font-display text-xl font-bold text-[#F5F5F0] md:text-2xl"
+          style={{ WebkitTextStroke: "2px #121212", paintOrder: "stroke fill" }}
+        >
           {work.title}
         </h3>
         <span className="mt-1 font-body text-[10px] tracking-[0.2em] text-mist/50">

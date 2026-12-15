@@ -73,7 +73,7 @@ a fresh signed URL (valid for ten minutes). Restart the app after changes to
 Content and Media saves/deletions invalidate their public Next.js pages through
 `lib/revalidate-content.ts`. Media moves also run the save hook, so gallery,
 event, and blog pages refresh their file URLs. New and previous post slugs are
-invalidated when a post is renamed. Run `node scripts/test-content-revalidation.mjs`
+invalidated when a post is renamed. Run `npm run test:content`
 to check these behaviors. Restart a running production server after deploying
 the hooks; its existing pre-rendered page may still contain older upload URLs.
 

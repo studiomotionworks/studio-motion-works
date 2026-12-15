@@ -7,7 +7,7 @@ import Logo from "./Logo";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Gallery of Motions", href: "/gallery-motions" },
+  { label: "Gallery of Motion", href: "/gallery-motion" },
   { label: "Events", href: "/events" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },

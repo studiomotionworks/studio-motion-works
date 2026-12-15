@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 const require = createRequire(import.meta.url);
 const payloadRequire = createRequire(require.resolve('payload'));
 nodeModule.registerHooks = undefined;
-const { tsImport } = await import(pathToFileURL(payloadRequire.resolve('tsx/esm/api')));
+const { tsImport } = await import(pathToFileURL(payloadRequire.resolve('tsx/esm/api').replace(/\.cjs$/, '.mjs')));
 const { createContentRevalidationHooks } = await tsImport('../lib/revalidate-content.ts', import.meta.url);
 const calls = [];
 const warnings = [];

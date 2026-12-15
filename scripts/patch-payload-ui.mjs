@@ -13,7 +13,7 @@ const clientBundle = payloadRequire.resolve('@payloadcms/ui');
 const packageDir = resolve(dirname(clientBundle), '../../..');
 const { version } = JSON.parse(readFileSync(resolve(packageDir, 'package.json'), 'utf8'));
 
-if (version !== '3.90.2') {
+if (!['3.90.2', '3.94.2'].includes(version)) {
   console.warn(`Payload UI ${version}: review the admin rendering and preference workarounds.`);
 } else {
   const changes = [
@@ -38,6 +38,15 @@ if (version !== '3.90.2') {
       after: 'return preferencesKey ? getPreference(preferencesKey) : Promise.resolve(null);',
     },
   ];
+
+  // Bundle identifiers below were inspected in the installed 3.94.2 package.
+  // Keep the source-module and public-bundle patches in sync.
+  if (version === '3.94.2') {
+    changes[0].before = '!y&&!F?null:Xj(o3,{value:{authSession:w,fetchFullUser:oe';
+    changes[0].after = '!y&&!F&&!l.unauthenticated?null:Xj(o3,{value:{authSession:w,fetchFullUser:oe';
+    changes[2].before = 'K=Tl(()=>fe(re),[fe,re])';
+    changes[2].after = 'K=Tl(()=>re?fe(re):Promise.resolve(null),[fe,re])';
+  }
 
   // Validate every patch before writing any file. Fail visibly if the
   // package contents change instead of silently leaving the login page blank.

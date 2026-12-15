@@ -6,7 +6,6 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { s3Storage } from "@payloadcms/storage-s3";
 import { groupedMediaStorage } from "./lib/grouped-media-storage";
-
 import { Users } from "./collections/Users";
 import { Events } from "./collections/Events";
 import { Projects } from "./collections/Projects";
@@ -34,6 +33,9 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+  },
+  auth: {
+    passwordHashIterations: 100000, // Cloudflare Workers rejects 600000
   },
   collections: [Users, Events, Posts, Projects, Media],
   editor: lexicalEditor({}),

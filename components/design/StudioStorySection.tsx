@@ -86,9 +86,6 @@ export function StudioStorySection() {
           sizes="(min-width: 768px) 28rem, 100vw"
         />
 
-        {/* Bronze overlay tint, matching IntroSection's video treatment */}
-        <div className="absolute inset-0 bg-gradient-to-t from-void/70 via-transparent to-void/10" />
-
         {/* Corner label */}
         <div className="absolute bottom-4 left-4">
           <span className="font-body text-[9px] tracking-[0.3em] uppercase text-bronze/80">
